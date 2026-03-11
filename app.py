@@ -11,6 +11,7 @@ def extract_text(file):
             text += page.extract_text()
     return text.lower()
 
+
 def find_skills(text):
     found_skills = []
     for skill in skills_list:
@@ -18,25 +19,54 @@ def find_skills(text):
             found_skills.append(skill)
     return found_skills
 
-def calculate_score(skills):
-    max_skills = 10
-    score = (len(skills) / max_skills) * 100
-    if score > 100:
-        score = 100
-    return int(score)
+
+def calculate_score(text, skills):
+
+    # Skills score
+    skill_score = min(len(skills) * 5, 40)
+
+    # Experience keywords
+    exp_keywords = ["internship", "project", "experience", "developed", "built"]
+    exp_score = sum(5 for word in exp_keywords if word in text)
+    exp_score = min(exp_score, 30)
+
+    # Education keywords
+    edu_keywords = ["b.tech", "bachelor", "degree", "university", "college"]
+    edu_score = sum(5 for word in edu_keywords if word in text)
+    edu_score = min(edu_score, 20)
+
+    # Formatting score
+    format_score = 10 if len(text) > 800 else 5
+
+    total = skill_score + exp_score + edu_score + format_score
+
+    return total, skill_score, exp_score, edu_score, format_score
+
 
 @app.route('/', methods=['GET','POST'])
 def index():
+
     skills = []
-    score = 0
+    total = skill_score = exp_score = edu_score = format_score = 0
 
     if request.method == 'POST':
         file = request.files['resume']
         text = extract_text(file)
-        skills = find_skills(text)
-        score = calculate_score(skills)
 
-    return render_template('index.html', skills=skills, score=score)
+        skills = find_skills(text)
+
+        total, skill_score, exp_score, edu_score, format_score = calculate_score(text, skills)
+
+    return render_template(
+        'index.html',
+        skills=skills,
+        total_score=total,
+        skill_score=skill_score,
+        exp_score=exp_score,
+        edu_score=edu_score,
+        format_score=format_score
+    )
+
 
 if __name__ == "__main__":
     app.run(debug=True)
