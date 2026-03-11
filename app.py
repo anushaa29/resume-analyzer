@@ -50,7 +50,15 @@ def index():
     total = skill_score = exp_score = edu_score = format_score = 0
 
     if request.method == 'POST':
+
+        if 'resume' not in request.files:
+            return "No file uploaded"
+
         file = request.files['resume']
+
+        if file.filename == '':
+            return "No selected file"
+
         text = extract_text(file)
 
         skills = find_skills(text)
@@ -66,7 +74,3 @@ def index():
         edu_score=edu_score,
         format_score=format_score
     )
-
-
-if __name__ == "__main__":
-    app.run(debug=True)
