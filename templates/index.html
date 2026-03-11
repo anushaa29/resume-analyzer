@@ -6,228 +6,62 @@
 <title>AI Resume Analyzer</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#667eea,#764ba2);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
 }
 
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+.container{
+background:white;
+padding:40px;
+border-radius:10px;
+width:500px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
 }
 
-.container {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  padding: 50px;
-  max-width: 600px;
-  width: 100%;
-  animation: slideIn 0.5s ease-out;
+h1{
+margin-bottom:10px;
 }
 
-@keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+button{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+background:#667eea;
+color:white;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
 }
 
-h1 {
-  color: #333;
-  margin-bottom: 10px;
-  font-size: 2.5em;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.skills{
+margin-top:20px;
 }
 
-.subtitle {
-  color: #999;
-  margin-bottom: 30px;
-  font-size: 0.95em;
+.skill{
+display:inline-block;
+background:#667eea;
+color:white;
+padding:6px 12px;
+border-radius:20px;
+margin:5px;
 }
 
-.form-group {
-  margin-bottom: 25px;
+.breakdown{
+margin-top:20px;
+text-align:left;
 }
 
-.file-input-wrapper {
-  position: relative;
-  overflow: hidden;
-  display: inline-block;
-  width: 100%;
-}
-
-.file-input-wrapper input[type=file] {
-  position: absolute;
-  left: -9999px;
-}
-
-.file-input-label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  background: #f8f9ff;
-  border: 2px dashed #667eea;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-size: 1em;
-  color: #667eea;
-  font-weight: 500;
-}
-
-.file-input-label:hover {
-  background: #f0f2ff;
-  border-color: #764ba2;
-}
-
-.file-input-label svg {
-  width: 30px;
-  height: 30px;
-  margin-right: 10px;
-}
-
-button {
-  width: 100%;
-  padding: 14px 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 1.1em;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-}
-
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-}
-
-button:active {
-  transform: translateY(0);
-}
-
-.results {
-  margin-top: 40px;
-  opacity: 0;
-  animation: fadeIn 0.5s ease-out forwards;
-  animation-delay: 0.2s;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.score-section {
-  text-align: center;
-  margin-bottom: 30px;
-  padding: 20px;
-  background: #f8f9ff;
-  border-radius: 8px;
-}
-
-.score-label {
-  color: #666;
-  font-size: 0.95em;
-  margin-bottom: 10px;
-}
-
-.score {
-  font-size: 3em;
-  font-weight: bold;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.skills-section h3 {
-  color: #333;
-  margin-bottom: 15px;
-  font-size: 1.2em;
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  justify-content: center;
-}
-
-.skill {
-  display: inline-block;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  padding: 10px 16px;
-  border-radius: 25px;
-  font-weight: 500;
-  font-size: 0.95em;
-  animation: popIn 0.3s ease-out;
-}
-
-@keyframes popIn {
-  from {
-    transform: scale(0.8);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-.skill:nth-child(1) { animation-delay: 0s; }
-.skill:nth-child(2) { animation-delay: 0.05s; }
-.skill:nth-child(3) { animation-delay: 0.1s; }
-.skill:nth-child(4) { animation-delay: 0.15s; }
-.skill:nth-child(5) { animation-delay: 0.2s; }
-.skill:nth-child(n+6) { animation-delay: 0.25s; }
-
-.empty-state {
-  text-align: center;
-  color: #999;
-  padding: 20px;
-  font-size: 0.95em;
-}
-
-@media (max-width: 600px) {
-  .container {
-    padding: 30px;
-  }
-
-  h1 {
-    font-size: 2em;
-  }
-
-  .score {
-    font-size: 2.5em;
-  }
-
-  .file-input-label {
-    padding: 30px;
-  }
+.score{
+font-size:40px;
+font-weight:bold;
+color:#667eea;
 }
 </style>
 
@@ -236,56 +70,41 @@ button:active {
 <body>
 
 <div class="container">
-  <h1>📄 Resume Analyzer</h1>
-  <p class="subtitle">AI-powered resume analysis to boost your job prospects</p>
 
-  <form method="POST" enctype="multipart/form-data">
-    <div class="form-group">
-      <div class="file-input-wrapper">
-        <input type="file" name="resume" id="resume-input" required accept=".pdf,.doc,.docx">
-        <label for="resume-input" class="file-input-label">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline>
-            <line x1="12" y1="3" x2="12" y2="15"></line>
-          </svg>
-          Click to upload or drag and drop your resume
-        </label>
-      </div>
-    </div>
+<h1>📄 Resume Analyzer</h1>
+<p>Upload your resume to analyze skills</p>
 
-    <button type="submit">Analyze Resume</button>
-  </form>
+<form method="POST" enctype="multipart/form-data">
+<input type="file" name="resume" required>
+<br>
+<button type="submit">Analyze Resume</button>
+</form>
 
-  {% if score > 0 or skills %}
-  <div class="results">
-    <div class="score-section">
-      <div class="score-label">Your Resume Score</div>
-      <div class="score">{{score}}<span style="font-size: 0.6em; color: #999;">/100</span></div>
-    </div>
+{% if total_score > 0 or skills %}
 
-    <div class="skills-section">
-      <h3>✨ Skills Detected</h3>
-      {% if skills %}
-      <div class="skills">
-        {% for skill in skills %}
-        <span class="skill">{{skill}}</span>
-        {% endfor %}
-      </div>
-      {% else %}
-      <div class="empty-state">No skills detected. Try uploading a resume with more technical keywords.</div>
-      {% endif %}
-    </div>
-  </div>
-  {% endif %}
+<div class="score">
+{{total_score}} / 100
+</div>
+
+<div class="breakdown">
+<p><b>Skills Match:</b> {{skill_score}} / 40</p>
+<p><b>Experience Keywords:</b> {{exp_score}} / 30</p>
+<p><b>Education Section:</b> {{edu_score}} / 20</p>
+<p><b>Formatting:</b> {{format_score}} / 10</p>
+</div>
+
+<div class="skills">
+<h3>Detected Skills</h3>
+
+{% for skill in skills %}
+<span class="skill">{{skill}}</span>
+{% endfor %}
 
 </div>
-<h2>Resume Score: {{total_score}} / 100</h2>
 
-<p>Skills Match: {{skill_score}} / 40</p>
-<p>Experience Keywords: {{exp_score}} / 30</p>
-<p>Education Section: {{edu_score}} / 20</p>
-<p>Formatting: {{format_score}} / 10</p>
+{% endif %}
+
+</div>
 
 </body>
 </html>
